@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#183d35">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="21-Day Wellness">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>21-Day Wellness</title>
+<style>
+:root{--green:#183d35;--green2:#31574d;--mint:#dcebe2;--bg:#f5f7f5;--ink:#1d2924;--muted:#68766e;--line:#e1e8e2;--white:#fff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding-bottom:calc(82px + env(safe-area-inset-bottom))}
+header{background:var(--green);color:white;padding:calc(18px + env(safe-area-inset-top)) 18px 18px;border-radius:0 0 22px 22px}
+h1{font-size:25px;margin:4px 0}.eyebrow{font-size:11px;letter-spacing:.12em;color:#d0e9db;font-weight:700}.sub{color:#d0e9db;font-size:13px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:16px}.stat{background:var(--green2);padding:12px;border-radius:13px}.stat b{display:block;font-size:21px}.stat small{color:#d0e9db}
+.progress{height:8px;background:#49685f;border-radius:99px;margin-top:12px;overflow:hidden}.progress>i{display:block;height:100%;background:#b7dcc5;width:0}
+main{padding:16px;max-width:680px;margin:auto}.panel{background:white;border:1px solid var(--line);border-radius:16px;padding:15px;margin:12px 0;box-shadow:0 2px 8px #163d3510}
+h2{font-size:19px;margin:0 0 12px}.muted{color:var(--muted);font-size:13px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.metric{background:#f2f5f2;border-radius:12px;padding:11px}.metric label{display:block;color:var(--muted);font-size:12px}.metric strong{font-size:21px;display:block;margin:3px 0 8px}
+label{font-size:13px;color:var(--muted);display:block;margin:10px 0 5px}input,textarea,select{width:100%;font:inherit;border:1px solid #d7e0d8;border-radius:10px;padding:11px;background:white;color:var(--ink)}textarea{min-height:88px;resize:vertical}
+button{font:inherit;border:0;border-radius:11px;padding:11px 14px;background:var(--green);color:white;font-weight:650}button.secondary{background:#e8f0ea;color:var(--green)}button.danger{background:#fff0ed;color:#9c3527}
+.check{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}.check:last-child{border:0}.check input{width:19px;height:19px;accent-color:var(--green)}
+nav{position:fixed;bottom:0;left:0;right:0;display:grid;grid-template-columns:repeat(4,1fr);background:#fff;border-top:1px solid var(--line);padding:8px 5px calc(8px + env(safe-area-inset-bottom));z-index:5}
+nav button{background:transparent;color:var(--muted);padding:8px 2px;font-size:11px}nav button.active{color:var(--green);background:var(--mint)}
+nav span{display:block;font-size:19px;margin-bottom:3px}
+.page{display:none}.page.active{display:block}
+.row{display:flex;gap:8px;align-items:center}.row>*{flex:1}
+.actions{display:flex;gap:8px;flex-wrap:wrap}.actions button{flex:1}
+.small{font-size:12px}.notice{background:#eef5ef;border-radius:12px;padding:12px;font-size:13px;color:#345548}
+.dayrow{display:flex;justify-content:space-between;align-items:center;gap:10px}
+@media(min-width:600px){main{padding:22px}.stats{max-width:440px}}
+</style>
+</head>
+<body>
+<header>
+ <div class="eyebrow">YOUR PERSONAL WELLNESS APP</div>
+ <h1>21-Day Challenge</h1>
+ <div class="sub">November 27 – December 18, 2026</div>
+ <div class="stats">
+  <div class="stat"><b>221 lb</b><small>Starting weight</small></div>
+  <div class="stat"><b>16</b><small>Current size</small></div>
+  <div class="stat"><b>14</b><small>Target size</small></div>
+ </div>
+ <div class="dayrow" style="margin-top:15px"><span class="sub" id="dayLabel">Day 1 of 21</span><span class="sub" id="percentLabel">0% complete</span></div>
+ <div class="progress"><i id="challengeBar"></i></div>
+</header>
+<main>
+<section class="page active" id="today">
+ <div class="panel">
+  <h2>Daily dashboard</h2>
+  <label for="date">Tracking date</label><input id="date" type="date" min="2026-11-27" max="2026-12-18">
+  <div class="grid" style="margin-top:12px">
+   <div class="metric"><label>Calories</label><strong id="calDisplay">0</strong><input id="calories" type="number" min="0" placeholder="Calories eaten"></div>
+   <div class="metric"><label>Protein</label><strong id="proteinDisplay">0 g</strong><input id="protein" type="number" min="0" placeholder="Protein grams"></div>
+   <div class="metric"><label>Water</label><strong id="waterDisplay">0 L</strong><input id="water" type="number" min="0" step=".1" placeholder="Liters"></div>
+   <div class="metric"><label>Steps</label><strong id="stepsDisplay">0</strong><input id="steps" type="number" min="0" placeholder="Steps today"></div>
+  </div>
+  <p class="muted">Starting targets: 1,800–1,950 calories, 130–145 g protein, 2–3 L water. Adjust for your needs and clinician guidance.</p>
+ </div>
+ <div class="panel">
+  <h2>Daily habits</h2><div id="habitList"></div>
+ </div>
+ <div class="panel">
+  <h2>Today's check-in</h2>
+  <label for="weight">Weight (lb)</label><input id="weight" type="number" step=".1" placeholder="e.g. 221">
+  <label for="sleep">Sleep (hours)</label><input id="sleep" type="number" step=".1" placeholder="e.g. 7.5">
+  <label for="mood">Energy / mood / symptoms / notes</label><textarea id="mood" placeholder="How are you feeling today?"></textarea>
+ </div>
+</section>
+<section class="page" id="nutrition">
+ <div class="panel">
+  <h2>Nutrition journal</h2><p class="muted">Log meals and snacks for the selected date. Enter totals on the Today tab.</p>
+  <label for="meals">Meals and snacks</label><textarea id="meals" style="min-height:220px" placeholder="Breakfast:&#10;&#10;Morning snack:&#10;&#10;Lunch:&#10;&#10;Afternoon snack:&#10;&#10;Dinner:&#10;&#10;Other:"></textarea>
+ </div>
+ <div class="panel"><h2>Daily nutrition goals</h2>
+  <div class="dayrow"><span>Calories</span><b>1,800–1,950</b></div><hr style="border:0;border-top:1px solid var(--line)">
+  <div class="dayrow"><span>Protein</span><b>130–145 g</b></div><hr style="border:0;border-top:1px solid var(--line)">
+  <div class="dayrow"><span>Fiber</span><b>25–30 g</b></div><hr style="border:0;border-top:1px solid var(--line)">
+  <div class="dayrow"><span>Water</span><b>2–3 L</b></div>
+ </div>
+</section>
+<section class="page" id="fitness">
+ <div class="panel">
+  <h2>Movement & workouts</h2>
+  <label for="workoutPlan">Suggested workout</label>
+  <select id="workoutPlan">
+   <option>Full-body strength</option><option>30-minute walk</option><option>Arms and core</option><option>30–35-minute walk</option><option>Full-body strength</option><option>Longer comfortable walk</option><option>Recovery and stretching</option><option>Rest / gentle movement</option>
+  </select>
+  <label for="exerciseNotes">Workout notes</label><textarea id="exerciseNotes" placeholder="Exercises, sets, reps, walking time..."></textarea>
+ </div>
+ <div class="panel"><h2>Strength exercise checklist</h2><div id="exerciseList"></div>
+ <p class="muted">Start gently. Stop or modify any movement that aggravates back pain, sciatica, numbness, or other symptoms.</p></div>
+ <div class="panel"><h2>Weekly activity rhythm</h2><p>3 strength sessions · 2 shorter walks · 1 longer comfortable walk · 1 recovery day. Adapt to energy and recovery.</p></div>
+</section>
+<section class="page" id="progress">
+ <div class="panel">
+  <h2>Measurements</h2><p class="muted">Record in inches. Measure consistently at the same locations.</p>
+  <label for="waist">Waist (in)</label><input id="waist" type="number" step=".1" placeholder="Waist">
+  <label for="abdomen">Lower abdomen (in)</label><input id="abdomen" type="number" step=".1" placeholder="Lower abdomen">
+  <label for="hips">Hips (in)</label><input id="hips" type="number" step=".1" placeholder="Hips">
+  <label for="dressFit">How clothes fit</label><textarea id="dressFit" placeholder="Fit of size 16 / trying on size 14..."></textarea>
+ </div>
+ <div class="panel"><h2>Milestones</h2>
+  <p><b>Nov 27 · Baseline</b><br><span class="muted">Record weight, measurements, and starting photos.</span></p>
+  <p><b>Dec 4 · Week 1</b><br><span class="muted">Check consistency and clothing fit.</span></p>
+  <p><b>Dec 11 · Week 2</b><br><span class="muted">Review measurements and energy.</span></p>
+  <p><b>Dec 18 · Final fitting</b><br><span class="muted">Try on your target dress and compare progress.</span></p>
+ </div>
+ <div class="panel"><h2>Backup & privacy</h2><p class="muted">Your entries are stored on this device in this browser. Export a backup regularly. Clearing Safari website data may erase app data.</p>
+  <div class="actions"><button id="exportBtn">Export backup</button><button class="secondary" id="importBtn">Import backup</button></div>
+  <input id="importFile" type="file" accept="application/json" hidden>
+  <p id="backupMsg" class="muted"></p>
+  <button class="danger" id="clearBtn">Erase all app data</button>
+ </div>
+</section>
+</main>
+<nav>
+ <button class="active" data-page="today"><span>☀️</span>Today</button>
+ <button data-page="nutrition"><span>🥗</span>Nutrition</button>
+ <button data-page="fitness"><span>🏃</span>Fitness</button>
+ <button data-page="progress"><span>📈</span>Progress</button>
+</nav>
+<script>
+const KEY='wellness21-v1';
+const habits=['Stay within calorie target','Reach protein target','Drink enough water','Complete planned movement','Get 7–9 hours of sleep'];
+const exercises=['Seated resistance-band rows','Bicep curls','Seated shoulder press','Glute bridges','Bird dogs','Dead bugs'];
+let db=JSON.parse(localStorage.getItem(KEY)||'{}');
+let current='2026-11-27';
+const $=id=>document.getElementById(id);
+function blank(){return {calories:'',protein:'',water:'',steps:'',weight:'',sleep:'',mood:'',meals:'',workoutPlan:'Full-body strength',exerciseNotes:'',waist:'',abdomen:'',hips:'',dressFit:'',habits:[],exercises:[]}}
+function entry(){if(!db[current])db[current]=blank();return db[current]}
+function save(){localStorage.setItem(KEY,JSON.stringify(db));updateHeader()}
+function bindFields(){const e=entry();['calories','protein','water','steps','weight','sleep','mood','meals','workoutPlan','exerciseNotes','waist','abdomen','hips','dressFit'].forEach(k=>{if($(k))$(k).value=e[k]??''});renderChecks();updateDisplays()}
+function updateDisplays(){const e=entry();$('calDisplay').textContent=e.calories||'0';$('proteinDisplay').textContent=(e.protein||'0')+' g';$('waterDisplay').textContent=(e.water||'0')+' L';$('stepsDisplay').textContent=Number(e.steps||0).toLocaleString()}
+function renderChecks(){
+ $('habitList').innerHTML=habits.map((x,i)=>`<label class="check"><input type="checkbox" data-kind="habits" value="${i}" ${entry().habits.includes(i)?'checked':''}>${x}</label>`).join('');
+ $('exerciseList').innerHTML=exercises.map((x,i)=>`<label class="check"><input type="checkbox" data-kind="exercises" value="${i}" ${entry().exercises.includes(i)?'checked':''}>${x}</label>`).join('');
+}
+function updateHeader(){const start=new Date('2026-11-27T12:00:00'),d=new Date(current+'T12:00:00');let n=Math.max(1,Math.min(21,Math.floor((d-start)/86400000)+1));let count=Object.values(db).filter(x=>x.habits?.length===5).length;let pct=Math.round(count/21*100);$('dayLabel').textContent=`Day ${n} of 21`;$('percentLabel').textContent=`${pct}% habit-complete`;$('challengeBar').style.width=pct+'%'}
+function switchPage(p){document.querySelectorAll('.page').forEach(x=>x.classList.toggle('active',x.id===p));document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x.dataset.page===p));window.scrollTo(0,0)}
+document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>switchPage(b.dataset.page)));
+$('date').value=current;
+$('date').addEventListener('change',e=>{current=e.target.value||'2026-11-27';bindFields();save()});
+document.addEventListener('input',e=>{if(e.target.id&&entry().hasOwnProperty(e.target.id)){entry()[e.target.id]=e.target.value;save();updateDisplays()}});
+document.addEventListener('change',e=>{if(e.target.matches('input[type=checkbox][data-kind]')){let a=entry()[e.target.dataset.kind],v=Number(e.target.value);entry()[e.target.dataset.kind]=e.target.checked?[...new Set([...a,v])]:a.filter(x=>x!==v);save()}});
+$('exportBtn').onclick=()=>{const blob=new Blob([JSON.stringify({app:'21-Day Wellness',version:1,data:db},null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='21-day-wellness-backup.json';a.click();URL.revokeObjectURL(a.href);$('backupMsg').textContent='Backup downloaded.'};
+$('importBtn').onclick=()=>$('importFile').click();
+$('importFile').onchange=async e=>{try{const f=e.target.files[0];if(!f)return;const x=JSON.parse(await f.text());if(!x.data)throw Error();db=x.data;save();bindFields();$('backupMsg').textContent='Backup restored.'}catch(err){$('backupMsg').textContent='Could not read that backup file.'}};
+$('clearBtn').onclick=()=>{if(confirm('Erase all wellness entries on this device? This cannot be undone unless you exported a backup.')){db={};save();bindFields();$('backupMsg').textContent='All entries erased.'}};
+bindFields();save();
+if('serviceWorker' in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+</script>
+</body></html>
